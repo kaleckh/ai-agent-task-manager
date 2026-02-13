@@ -17,8 +17,17 @@ class TaskManager {
     loadConfig() {
         try {
             this.config = JSON.parse(fs.readFileSync('task_manager_config.json', 'utf8'));
-            if (this.config.github && this.config.github.token) {
-                this.github = new GitHubIntegration(this.config.github.token);
+            
+            // Get token from environment variable or config
+            let token = null;
+            if (this.config.github && this.config.github.token_env_var) {
+                token = process.env[this.config.github.token_env_var];
+            } else if (this.config.github && this.config.github.token) {
+                token = this.config.github.token;
+            }
+            
+            if (token) {
+                this.github = new GitHubIntegration(token);
             }
         } catch (err) {
             console.log('No config found, using defaults');

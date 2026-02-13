@@ -29,6 +29,6 @@
     "destructive_actions"
   ],
   "github": {
-    "token": "YOUR_GITHUB_TOKEN_HERE"
+    "token_env_var": "GITHUB_TOKEN"
   }
 }
